@@ -3,9 +3,11 @@ package com.greenhand.leetcode;
 public class ListNode {
     int val;
     ListNode next;
+
     ListNode(int val) {
         this.val = val;
     }
+
     ListNode(int val, ListNode next) {
         this.val = val;
         this.next = next;
@@ -18,7 +20,7 @@ public class ListNode {
         this.val = arrays[0];
         ListNode pre = this;
         for (int i = 1; i < arrays.length; i++) {
-            ListNode next= new ListNode(arrays[i]);
+            ListNode next = new ListNode(arrays[i]);
             pre.next = next;
             pre = next;
         }

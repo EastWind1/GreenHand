@@ -22,7 +22,7 @@ public class CountSort implements Sort {
         }
         int[] bucket = new int[max - min + 1];
         for (int n : source) {
-            bucket[n - min] ++;
+            bucket[n - min]++;
         }
         int index = 0;
         for (int i = 0; i < bucket.length; i++) {

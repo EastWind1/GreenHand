@@ -6,7 +6,7 @@ import org.springframework.stereotype.Component;
  * 堆排序
  */
 @Component
-public class HeapSort implements Sort{
+public class HeapSort implements Sort {
     @Override
     public int[] sort(int[] source) {
         heapSort(source);
@@ -17,8 +17,8 @@ public class HeapSort implements Sort{
      * 构建最大堆
      */
     private void buildMaxHeap(int[] source) {
-        for (int i = source.length / 2; i >= 0 ; i--) {
-            adjustHeap(source, i, source.length -1);
+        for (int i = source.length / 2; i >= 0; i--) {
+            adjustHeap(source, i, source.length - 1);
         }
     }
 
@@ -32,7 +32,7 @@ public class HeapSort implements Sort{
         if (left != -1 && heap[left] > heap[maxIndex]) {
             maxIndex = left;
         }
-        if (right!= -1&& heap[right] > heap[maxIndex]) {
+        if (right != -1 && heap[right] > heap[maxIndex]) {
             maxIndex = right;
         }
         if (maxIndex != head) {
@@ -49,7 +49,7 @@ public class HeapSort implements Sort{
      */
     private void heapSort(int[] source) {
         buildMaxHeap(source);
-        for (int i = source.length -1; i > 0 ; i--) {
+        for (int i = source.length - 1; i > 0; i--) {
             int temp = source[0];
             source[0] = source[i];
             source[i] = temp;

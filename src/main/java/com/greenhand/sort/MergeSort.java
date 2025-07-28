@@ -6,10 +6,10 @@ import org.springframework.stereotype.Component;
  * 归并排序
  */
 @Component
-public class MergeSort implements Sort{
+public class MergeSort implements Sort {
     @Override
     public int[] sort(int[] source) {
-        mergeSort(source, 0, source.length-1);
+        mergeSort(source, 0, source.length - 1);
         return source;
     }
 
@@ -25,11 +25,11 @@ public class MergeSort implements Sort{
         // 合并
         // 暂存
         int[] temp = new int[r - l + 1];
-        for (int i = l; i <= r ; i++) {
+        for (int i = l; i <= r; i++) {
             temp[i - l] = source[i];
         }
         int p1 = 0, p2 = m - l + 1;
-        for (int i = l; i <= r ; i++) {
+        for (int i = l; i <= r; i++) {
             // 左侧数组遍历完
             if (p1 == m - l + 1) {
                 source[i] = temp[p2++];

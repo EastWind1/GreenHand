@@ -25,7 +25,7 @@ public class ThreadLearn {
         List<Integer> list = new ArrayList<>();
         list.getClass().arrayType();
         log.info("CPU processors: {}. Max memory: {}MB", processors, Runtime.getRuntime().maxMemory() / 1024 / 1024);
-        threadPool.scheduleAtFixedRate(new TestThread(), 0,1, TimeUnit.SECONDS);
+        threadPool.scheduleAtFixedRate(new TestThread(), 0, 1, TimeUnit.SECONDS);
         long startNano = System.currentTimeMillis();
         countDownLatch.await();
         log.info("cast {}ms", System.currentTimeMillis() - startNano);

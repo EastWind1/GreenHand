@@ -1,6 +1,5 @@
 package com.greenhand.compiler;
 
-import org.junit.jupiter.api.Test;
 
 import javax.tools.JavaCompiler;
 import javax.tools.ToolProvider;
@@ -85,15 +84,4 @@ public class Compiler {
         }
     }
 
-    @Test
-    public void test() {
-        String content = """
-                    public class Test {
-                        public void test() {
-                            System.out.println("Hello World");
-                        }
-                    }
-                """;
-        run(content, "Test", null, "test");
-    }
 }

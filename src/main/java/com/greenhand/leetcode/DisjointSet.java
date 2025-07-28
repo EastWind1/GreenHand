@@ -4,10 +4,15 @@ package com.greenhand.leetcode;
  * 并查集
  */
 public class DisjointSet {
-    /** 父节点 */
+    /**
+     * 父节点
+     */
     private final int[] parent;
-    /** 当前节点层级（秩），用于合并时优化查找层级 */
+    /**
+     * 当前节点层级（秩），用于合并时优化查找层级
+     */
     private final int[] rank;
+
     public DisjointSet(int count) {
         this.parent = new int[count];
         this.rank = new int[count];
@@ -45,8 +50,8 @@ public class DisjointSet {
             parent[y] = x;
         }
         // 若相同，深度加一
-        if(rank[x] == rank[y]) {
-            rank[y] ++;
+        if (rank[x] == rank[y]) {
+            rank[y]++;
         }
     }
 }

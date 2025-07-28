@@ -15,6 +15,7 @@ class Node {
     public Node() {
 
     }
+
     public Node(int val) {
         this.val = val;
     }

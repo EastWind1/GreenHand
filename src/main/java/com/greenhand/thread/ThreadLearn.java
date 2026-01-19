@@ -3,8 +3,6 @@ package com.greenhand.thread;
 
 import lombok.extern.slf4j.Slf4j;
 
-import java.util.ArrayList;
-import java.util.List;
 import java.util.concurrent.*;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.locks.Lock;
@@ -21,9 +19,7 @@ public class ThreadLearn {
     private static final BlockingQueue<Integer> blockQueue = new ArrayBlockingQueue<>(3);
     private static final ScheduledExecutorService threadPool = Executors.newScheduledThreadPool(processors + 1);
 
-    public static void main(String[] args) throws InterruptedException {
-        List<Integer> list = new ArrayList<>();
-        list.getClass().arrayType();
+    static void main() throws InterruptedException {
         log.info("CPU processors: {}. Max memory: {}MB", processors, Runtime.getRuntime().maxMemory() / 1024 / 1024);
         threadPool.scheduleAtFixedRate(new TestThread(), 0, 1, TimeUnit.SECONDS);
         long startNano = System.currentTimeMillis();

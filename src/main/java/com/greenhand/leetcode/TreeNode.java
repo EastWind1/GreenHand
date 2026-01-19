@@ -57,6 +57,7 @@ public class TreeNode {
 
     /**
      * 打印树结构
+     * 由于断电调试时会导致性能下降和死循环，不再使用
      */
 //    @Override
 //    public String toString() {

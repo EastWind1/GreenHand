@@ -3,45 +3,30 @@ package com.greenhand.leetcode;
 import java.util.*;
 
 class Solution {
-    public long minimumCost(String source, String target, char[] original, char[] changed, int[] cost) {
-        long[][] dist = new long[26][26];
-        for (int i = 0; i < 26; i++) {
-            for (int j = 0; j < 26; j++) {
-                if (i != j) {
-                    dist[i][j] = -1;
+    public int maxSideLength(int[][] mat, int threshold) {
+        int n = mat.length;
+        int m = mat[0].length;
+        int[][] sum = new int[n + 1][m + 1];
+        int res = 0;
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < m; j++) {
+                if (res == 0 && mat[i][j] <= threshold) {
+                    res = 1;
                 }
-            }
-        }
-        Map<Integer, List<Integer>> map = new HashMap<>();
-        for (int i = 0; i < original.length; i++) {
-            int a = original[i] - 'a';
-            int b = changed[i] - 'a';
-            if (dist[a][b] == -1 || dist[a][b] > cost[i]) {
-                dist[a][b] = cost[i];
-            }
-        }
-
-        for (int k = 0; k < 26; k++) {
-            for (int i = 0; i < 26; i++) {
-                for (int j = 0; j < 26; j++) {
-                    if (i != j && dist[i][k] != -1 && dist[k][j] != -1) {
-                        if (dist[i][j] == -1 || dist[i][j] > dist[i][k] + dist[k][j]) {
-                            dist[i][j] = dist[i][k] + dist[k][j];
-                        }
+                sum[i + 1][j + 1] = sum[i + 1][j] + sum[i][j + 1] - sum[i][j] + mat[i][j];
+                for (int k = Math.min(i + 1, j + 1); k >= Math.max(res, 2) ; k--) {
+                    if (check(sum, threshold, i, j, k)) {
+                        res = k;
+                        break;
                     }
                 }
             }
         }
 
-        long res = 0;
-        for (int i = 0; i < source.length(); i++) {
-            int a = source.charAt(i) - 'a';
-            int b = target.charAt(i) - 'a';
-            if (dist[a][b] == -1) {
-                return -1;
-            }
-            res += dist[a][b];
-        }
+
         return res;
+    }
+    private boolean check(int[][] sum, int target, int r, int c, int k) {
+        return sum[r + 1][c + 1] - sum[r- k + 1][c +1] - sum[r +1][c - k +1] + sum[r - k +1][c - k + 1] <= target;
     }
 }

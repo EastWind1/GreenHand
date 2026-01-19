@@ -10,14 +10,13 @@ import java.lang.reflect.Method;
  */
 @Slf4j
 public class LeetCode {
-    public static void main(String[] args) throws Exception {
+    static void main(String[] args) throws Exception {
         Solution solution = new Solution();
         Method method = solution.getClass().getMethods()[0];
         StopWatch watch = new StopWatch();
         watch.start();
         Object result = method.invoke(solution,
-                (Object) new int[] {8,2,5,7,7,2,10,3,6,2}
-
+                (Object)ArrayTool.parseInt2D("[[1,1,3,2,4,3,2],[1,1,3,2,4,3,2],[1,1,3,2,4,3,2]]", 3, 7),4
         );
 
         watch.stop();

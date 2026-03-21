@@ -17,9 +17,9 @@ public class LeetCode {
         StopWatch watch = new StopWatch();
         watch.start();
         Object result = method.invoke(solution,
-                (Object)ArrayTool.parseInt2D("[[1,1,3,2,4,3,2],[1,1,3,2,4,3,2],[1,1,3,2,4,3,2]]", 3, 7),4
-        );
+                (Object) new int[][]{{1,-2,3},{2,3,5}}, 2
 
+        );
         watch.stop();
         log.info(String.valueOf(result));
         log.info("cast {}ms", watch.getTotalTimeMillis());

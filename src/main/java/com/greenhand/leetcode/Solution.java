@@ -1,32 +1,40 @@
 package com.greenhand.leetcode;
 
+import lombok.extern.slf4j.Slf4j;
+
 import java.util.*;
 
+@Slf4j
 class Solution {
-    public int maxSideLength(int[][] mat, int threshold) {
-        int n = mat.length;
-        int m = mat[0].length;
-        int[][] sum = new int[n + 1][m + 1];
-        int res = 0;
-        for (int i = 0; i < n; i++) {
-            for (int j = 0; j < m; j++) {
-                if (res == 0 && mat[i][j] <= threshold) {
-                    res = 1;
+    public int[][] minAbsDiff(int[][] grid, int k) {
+        int n = grid.length;
+        int m = grid[0].length;
+
+        int[][] res = new int[n - k + 1][m - k + 1];
+        if (k == 1) {
+            return res;
+        }
+
+        for (int i = 0; i <= n - k ; i++) {
+            for (int j = 0; j <= m - k; j++) {
+                int[] content = new int[k * k];
+                for (int l = i; l < i + k; l++) {
+                    for (int o = j; o < j + k; o++) {
+                        content[(l - i)* k + o - j] = grid[l][o];
+                    }
                 }
-                sum[i + 1][j + 1] = sum[i + 1][j] + sum[i][j + 1] - sum[i][j] + mat[i][j];
-                for (int k = Math.min(i + 1, j + 1); k >= Math.max(res, 2) ; k--) {
-                    if (check(sum, threshold, i, j, k)) {
-                        res = k;
-                        break;
+                Arrays.sort(content);
+                for (int l = 1; l < content.length; l++) {
+                    if (content[l] == content[l - 1]) {
+                        continue;
+                    }
+                    int diff = content[l] - content[l - 1];
+                    if (res[i][j] == 0 || diff < res[i][j]) {
+                        res[i][j] = diff;
                     }
                 }
             }
         }
-
-
         return res;
-    }
-    private boolean check(int[][] sum, int target, int r, int c, int k) {
-        return sum[r + 1][c + 1] - sum[r- k + 1][c +1] - sum[r +1][c - k +1] + sum[r - k +1][c - k + 1] <= target;
     }
 }

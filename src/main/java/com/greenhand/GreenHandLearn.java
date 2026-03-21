@@ -9,8 +9,9 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 /**
  * 启动类
  */
-@SpringBootApplication()
+@SpringBootApplication
 public class GreenHandLearn {
+
     static void main(String[] args) {
         SpringApplication.run(GreenHandLearn.class);
     }

@@ -5,6 +5,7 @@ public class ArrayTool {
      * 解析一维数组字符串
      * 字符串必须形如 [1,2,3]
      * 允许多维
+     *
      * @param s 字符串
      * @param n 数据长度
      * @return 解析结果
@@ -12,11 +13,13 @@ public class ArrayTool {
     public static int[] parseInt1D(String s, int n) {
         return (int[]) parseInt(s, n);
     }
+
     /**
      * 解析二维数组字符串
      * 字符串必须形如 [[1,2,3],[4,5,6]]
      * 允许多维
-     * @param s 字符串
+     *
+     * @param s  字符串
      * @param n1 数据长度
      * @param n2 二维数据长度
      * @return 解析结果
@@ -29,11 +32,13 @@ public class ArrayTool {
         }
         return res;
     }
+
     /**
      * 解析三维数组字符串
      * 字符串必须形如 [[[1,2,3],[4,5,6]],[[1,2,3],[4,5,6]]]
      * 允许多维
-     * @param s 字符串
+     *
+     * @param s  字符串
      * @param n1 数据长度
      * @param n2 二维数据长度
      * @param n3 三维数据长度
@@ -65,7 +70,7 @@ public class ArrayTool {
             throw new RuntimeException("输入的字符串或维度不合法");
         }
     }
-    private record DFSResult(Object res, int endIndex) {}
+
     private static DFSResult parseInt(String s, int[] ns, int l, int layer) {
         int dim = ns[layer];
         Object res;
@@ -116,5 +121,8 @@ public class ArrayTool {
             }
         }
         return new DFSResult(res, l);
+    }
+
+    private record DFSResult(Object res, int endIndex) {
     }
 }

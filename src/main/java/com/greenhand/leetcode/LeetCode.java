@@ -1,10 +1,10 @@
 package com.greenhand.leetcode;
 
-import lombok.extern.slf4j.Slf4j;
+import java.lang.reflect.Method;
+
 import org.springframework.util.StopWatch;
 
-import java.lang.reflect.Method;
-import java.util.*;
+import lombok.extern.slf4j.Slf4j;
 
 /**
  * Leetcode测试类
@@ -17,7 +17,7 @@ public class LeetCode {
         StopWatch watch = new StopWatch();
         watch.start();
         Object result = method.invoke(solution,
-                (Object) new int[][]{{1,-2,3},{2,3,5}}, 2
+                (Object) new int[]{0,1,0}, new int[]{9,9,9}, new int[]{3,2}
 
         );
         watch.stop();
